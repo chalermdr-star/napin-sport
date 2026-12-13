@@ -1,0 +1,2684 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบรายงานการแข่งขันกีฬาสีภายใน โรงเรียนบ้านนาพิน สพป.อบ.2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --muted: #64748b;
+
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+
+      --green: #16a34a;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+
+      --brand: #1e293b;
+      --brand-hover: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+
+      --gold: #ca8a04;
+      --gold-soft: #fefce8;
+      --gold-border: #fde047;
+      --silver: #475569;
+      --silver-soft: #f1f5f9;
+      --bronze: #b45309;
+      --bronze-soft: #fff7ed;
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      --font: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--red) 49%, var(--green) 51%, var(--green) 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .mobile-header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .mobile-header-tools .btn {
+      flex: 1 1 130px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 640px) {
+      .topbar-inner { padding: var(--space-4) var(--space-6); }
+      .brand-text h1 { font-size: 1.2rem; }
+      .topbar-actions { display: flex; }
+      .mobile-header-tools { display: none; }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-4);
+      padding-bottom: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: var(--space-6);
+        padding-bottom: var(--space-8);
+      }
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-5);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .btn-primary { background: var(--brand); color: #ffffff; }
+    .btn-primary:hover { background: var(--brand-hover); }
+
+    .btn-referee { background: var(--accent); color: #ffffff; }
+    .btn-referee:hover { background: #1d4ed8; }
+
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+
+    .btn-danger { background: var(--red); color: #ffffff; }
+    .btn-danger:hover { background: var(--red-dark); }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.8125rem; border-radius: 8px; }
+
+    /* Inputs */
+    .input, .select {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .muted-text { color: var(--muted); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-red { background: var(--red-soft); color: var(--red-dark); border: 1px solid var(--red-border); }
+    .badge-green { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green-border); }
+    .badge-draw { background: var(--silver-soft); color: var(--silver); border: 1px solid var(--border); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+
+    /* Scoreboard */
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .scoreboard-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .team-card {
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .team-card--red { background: var(--red-soft); border-color: var(--red-border); }
+    .team-card--green { background: var(--green-soft); border-color: var(--green-border); }
+
+    .team-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .team-name {
+      font-size: 1.125rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .team-dot--red { background: var(--red); }
+    .team-dot--green { background: var(--green); }
+
+    .team-score-big {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .team-score-big--red { color: var(--red); }
+    .team-score-big--green { color: var(--green); }
+
+    .team-meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .score-bar-wrap {
+      margin-top: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .score-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.875rem;
+    }
+
+    .score-bar {
+      height: 14px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .score-bar-red { background: var(--red); transition: width 0.3s ease; }
+    .score-bar-green { background: var(--green); transition: width 0.3s ease; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .kpi-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .kpi-label { font-size: 0.8125rem; color: var(--muted); }
+    .kpi-value { font-size: 1.25rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    .medal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .medal-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .medal-silver { background: var(--silver-soft); color: var(--silver); border: 1px solid var(--border-strong); }
+    .medal-bronze { background: var(--bronze-soft); color: var(--bronze); border: 1px solid #fed7aa; }
+
+    /* Category Chart + Table Grid */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 960px) {
+      .two-col-grid { grid-template-columns: 1.05fr 1fr; }
+    }
+
+    .chart-box {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    .add-sport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      margin-bottom: var(--space-4);
+      padding: var(--space-3);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .add-sport-bar .input { flex: 1 1 220px; }
+
+    .inline-error {
+      color: var(--red-dark);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      width: 100%;
+      display: none;
+    }
+
+    .inline-error.is-visible { display: block; }
+
+    /* Awards */
+    .champion-banner {
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .awards-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .award-mini-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Filter Chips & Tabs */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .chip {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { background: var(--surface-subtle); }
+    .chip.is-active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
+
+    .filters-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .filters-toolbar .input { flex: 1 1 220px; }
+    .filters-toolbar .select { flex: 0 1 200px; }
+
+    .division-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+      background: var(--surface);
+    }
+
+    .division-block:last-child { margin-bottom: 0; }
+
+    .division-block h3 {
+      margin: 0 0 var(--space-3);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-8) var(--space-4);
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .empty-state p { margin: 4px 0 0; font-size: 0.9rem; }
+
+    /* Mobile Vertical Card Tables (< 640px) */
+    @media (max-width: 639px) {
+      .responsive-table thead { display: none; }
+      .responsive-table,
+      .responsive-table tbody,
+      .responsive-table tr,
+      .responsive-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .responsive-table tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: var(--space-3);
+        margin-bottom: var(--space-3);
+        box-shadow: var(--shadow);
+      }
+
+      .responsive-table td {
+        border-bottom: 1px dashed var(--border);
+        padding: 7px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        text-align: right;
+      }
+
+      .responsive-table td:last-child { border-bottom: none; padding-bottom: 0; }
+      .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 0.8125rem;
+        color: var(--muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      .responsive-table .num,
+      .responsive-table .center { text-align: right; }
+    }
+
+    /* Mobile Bottom Quick Bar */
+    .mobile-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px var(--space-4);
+      display: flex;
+      gap: var(--space-2);
+      z-index: 45;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-bottom-bar .btn { flex: 1; padding: 12px 10px; font-size: 0.9375rem; }
+
+    @media (min-width: 640px) {
+      .mobile-bottom-bar { display: none; }
+    }
+
+    /* Modals & Bottom Sheet on Mobile */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: var(--space-4);
+      }
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .modal {
+        border-radius: var(--radius);
+        max-height: 90vh;
+      }
+    }
+
+    .modal-header {
+      padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 6px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover { background: var(--surface-subtle); color: var(--ink); }
+
+    .modal-body {
+      padding: var(--space-4) var(--space-5);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .modal-footer {
+      padding: var(--space-3) var(--space-5);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+      background: var(--surface-subtle);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 520px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stepper-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn:hover { background: var(--border); }
+
+    .stepper-input {
+      text-align: center;
+      font-size: 1.125rem;
+      font-weight: 800;
+      height: 44px;
+    }
+
+    .medal-input-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
+
+    .quick-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .preset-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+
+    .preset-btn:hover { background: var(--border); }
+
+    /* Backup & Google Sheets Modal */
+    .backup-section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .backup-section h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .backup-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .backup-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .backup-actions-row .btn { flex: 1 1 170px; }
+
+    .backup-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+    }
+
+    .backup-file-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.875rem;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .backup-status {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      display: none;
+    }
+
+    .backup-status.is-visible { display: block; }
+    .backup-status--ok { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green-border); }
+    .backup-status--err { background: var(--red-soft); color: var(--red-dark); border: 1px solid var(--red-border); }
+
+    .sheets-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--muted);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .sheets-dot--on { background: var(--green); }
+
+    .sheets-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+
+    .sheets-steps {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sheets-code-box {
+      width: 100%;
+      min-height: 165px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">นพ</div>
+        <div class="brand-text">
+          <h1>ระบบรายงานการแข่งขันกีฬาสีภายใน</h1>
+          <p>โรงเรียนบ้านนาพิน สพป.อบ.2 &bull; สีแดง และ สีเขียว</p>
+        </div>
+      </div>
+
+      <div class="mobile-header-tools">
+        <button type="button" class="btn btn-secondary" id="mobileSheetsBtn">
+          <span class="sheets-dot" id="sheetsDotMobile" aria-hidden="true"></span>
+          Google Sheets
+        </button>
+        <button type="button" class="btn btn-secondary" id="mobileBackupBtn">
+          สำรอง/รวมข้อมูล
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="openSheetsBtn">
+          <span class="sheets-dot" id="sheetsDotDesktop" aria-hidden="true"></span>
+          เชื่อมต่อ Google Sheets
+        </button>
+        <button type="button" class="btn btn-secondary" id="openBackupBtn">สำรอง / รวมข้อมูล</button>
+        <button type="button" class="btn btn-referee" id="openRefereeReportBtn">กรรมการรายงานผล</button>
+        <button type="button" class="btn btn-primary" id="openAddEventBtn">+ บันทึกผลการแข่งขัน</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Scoreboard -->
+    <section class="card" aria-labelledby="scoreboardHeading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="scoreboardHeading">สรุปคะแนนรวมกีฬาสี</h2>
+          <p class="section-subtitle">อัปเดตอัตโนมัติจากผลการแข่งขันทุกประเภทที่บันทึก</p>
+        </div>
+        <span class="badge badge-draw" id="leaderStatusBadge">ยังไม่มีคะแนนบันทึก</span>
+      </div>
+
+      <div class="scoreboard-grid">
+        <div class="team-card team-card--red">
+          <div class="team-card-top">
+            <span class="team-name"><span class="team-dot team-dot--red"></span>สีแดง</span>
+            <span class="badge badge-red" id="redLeadTag">0 รายการชนะ</span>
+          </div>
+          <div class="team-score-big team-score-big--red" id="redTotalScore">0</div>
+          <div class="team-meta" id="redScoreDetail">ชนะ 0 &bull; เสมอ 0 รายการ</div>
+        </div>
+
+        <div class="team-card team-card--green">
+          <div class="team-card-top">
+            <span class="team-name"><span class="team-dot team-dot--green"></span>สีเขียว</span>
+            <span class="badge badge-green" id="greenLeadTag">0 รายการชนะ</span>
+          </div>
+          <div class="team-score-big team-score-big--green" id="greenTotalScore">0</div>
+          <div class="team-meta" id="greenScoreDetail">ชนะ 0 &bull; เสมอ 0 รายการ</div>
+        </div>
+      </div>
+
+      <div class="score-bar-wrap">
+        <div class="score-bar-head">
+          <strong style="color: var(--red-dark);" id="redShareLabel">สีแดง 50%</strong>
+          <span class="muted-text" id="scoreDiffLabel">คะแนนเท่ากัน</span>
+          <strong style="color: var(--green-dark);" id="greenShareLabel">สีเขียว 50%</strong>
+        </div>
+        <div class="score-bar" role="img" aria-label="แถบสัดส่วนคะแนนสีแดงและสีเขียว">
+          <div class="score-bar-red" id="scoreBarRed" style="width: 50%;"></div>
+          <div class="score-bar-green" id="scoreBarGreen" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-label">รายการที่บันทึกทั้งหมด</div>
+          <div class="kpi-value" id="totalEventsKpi">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">ประเภทกีฬาในระบบ</div>
+          <div class="kpi-value" id="totalSportsKpi">6</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">เหรียญทองรวม (แดง / เขียว)</div>
+          <div class="kpi-value" id="totalGoldKpi">0 / 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Medals Summary -->
+    <section class="card" aria-labelledby="medalsHeading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="medalsHeading">สรุปเหรียญรางวัล (ทอง / เงิน / ทองแดง)</h2>
+          <p class="section-subtitle">จัดอันดับตามเหรียญทอง เงิน ทองแดง และแยกตามชนิดกีฬา</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-5);">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>อันดับ</th>
+              <th>สี</th>
+              <th class="center">ทอง</th>
+              <th class="center">เงิน</th>
+              <th class="center">ทองแดง</th>
+              <th class="num">รวมเหรียญ</th>
+            </tr>
+          </thead>
+          <tbody id="medalOverallBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin: 0 0 var(--space-3); font-size: 0.98rem;">เหรียญรางวัลแยกตามประเภทกีฬา</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>ประเภทกีฬา</th>
+              <th>สีแดง (ทอง / เงิน / ทองแดง)</th>
+              <th>สีเขียว (ทอง / เงิน / ทองแดง)</th>
+            </tr>
+          </thead>
+          <tbody id="medalBySportBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Category Breakdown + Dynamic Sports -->
+    <section class="card" aria-labelledby="categoryHeading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="categoryHeading">คะแนนแยกตามประเภทกีฬา &amp; เพิ่มชนิดกีฬา</h2>
+          <p class="section-subtitle">คลิกแถวประเภทกีฬาในตารางเพื่อกรองรายการแข่งขันด้านล่าง</p>
+        </div>
+      </div>
+
+      <form class="add-sport-bar" id="addSportForm" novalidate>
+        <input type="text" id="newSportInput" class="input" placeholder="เพิ่มชนิดกีฬาใหม่ เช่น เซปักตะกร้อ, แชร์บอล, ชักเย่อ..." aria-label="ชื่อชนิดกีฬาใหม่">
+        <button type="submit" class="btn btn-primary">+ เพิ่มชนิดกีฬา</button>
+        <div class="inline-error" id="addSportError"></div>
+      </form>
+
+      <div class="two-col-grid">
+        <div class="chart-box">
+          <canvas id="sportChartCanvas" aria-label="กราฟเปรียบเทียบคะแนนแต่ละประเภทกีฬา"></canvas>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>ประเภทกีฬา</th>
+                <th class="num">รายการ</th>
+                <th class="num">สีแดง</th>
+                <th class="num">สีเขียว</th>
+                <th class="center">ทีมนำ</th>
+              </tr>
+            </thead>
+            <tbody id="categorySummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Overall Awards -->
+    <section class="card" aria-labelledby="awardsHeading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="awardsHeading">สรุปรางวัลรวมทุกประเภท</h2>
+          <p class="section-subtitle">สรุปถ้วยคะแนนรวมและรางวัลชนะเลิศประจำแต่ละประเภทกีฬา</p>
+        </div>
+      </div>
+
+      <div class="champion-banner" id="overallChampionBanner">
+        <div>
+          <strong>รางวัลชนะเลิศคะแนนรวมทุกประเภท</strong>
+          <div class="muted-text" id="overallChampionDesc">รอบันทึกผลการแข่งขัน</div>
+        </div>
+        <span class="badge badge-gold" id="overallChampionBadge">รอผลคะแนน</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>สี</th>
+              <th class="num">แชมป์ประเภทกีฬา</th>
+              <th class="num">ชนะเลิศรายการ</th>
+              <th class="num">รองชนะเลิศรายการ</th>
+              <th class="num">คะแนนรวม</th>
+            </tr>
+          </thead>
+          <tbody id="awardsSummaryBody"></tbody>
+        </table>
+      </div>
+
+      <div class="awards-cards-grid" id="sportChampionCards"></div>
+    </section>
+
+    <!-- 5. Division Summaries -->
+    <section class="card" aria-labelledby="divisionsHeading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="divisionsHeading">สรุปผลแยกรุ่นการแข่งขัน (ฟุตบอล / วอลเลย์บอล / เปตอง / กรีฑา)</h2>
+          <p class="section-subtitle">กดปุ่ม "+ บันทึกผล" ในแต่ละรุ่นเพื่อกรอกคะแนนได้ทันที</p>
+        </div>
+      </div>
+
+      <div class="division-block">
+        <h3>ฟุตบอล (4 รุ่น)</h3>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>รุ่นการแข่งขัน</th>
+                <th class="num">สีแดง</th>
+                <th class="num">สีเขียว</th>
+                <th class="center">สถานะ</th>
+                <th class="center">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="footballDivBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="division-block">
+        <h3>วอลเลย์บอล (4 รุ่น)</h3>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>รุ่นการแข่งขัน</th>
+                <th class="num">สีแดง</th>
+                <th class="num">สีเขียว</th>
+                <th class="center">สถานะ</th>
+                <th class="center">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="volleyballDivBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="division-block">
+        <h3>เปตอง (2 รุ่น)</h3>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>รุ่นการแข่งขัน</th>
+                <th class="num">สีแดง</th>
+                <th class="num">สีเขียว</th>
+                <th class="center">สถานะ</th>
+                <th class="center">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="petanqueDivBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="division-block">
+        <h3>กรีฑา (28 รุ่น)</h3>
+        <div class="chip-row" id="athleticsFilterTabs" role="tablist" aria-label="ตัวกรองช่วงชั้นกรีฑา">
+          <button type="button" class="chip is-active" data-ath-group="ทั้งหมด">ทั้งหมด (28)</button>
+          <button type="button" class="chip" data-ath-group="อนุบาล">อนุบาล (4)</button>
+          <button type="button" class="chip" data-ath-group="ประถมต้น">ประถมต้น (8)</button>
+          <button type="button" class="chip" data-ath-group="ประถมปลาย">ประถมปลาย (8)</button>
+          <button type="button" class="chip" data-ath-group="มัธยม">มัธยม (8)</button>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>รายการ / รุ่น</th>
+                <th>ช่วงชั้น</th>
+                <th class="num">สีแดง</th>
+                <th class="num">สีเขียว</th>
+                <th class="center">สถานะ</th>
+                <th class="center">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="athleticsDivBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Match Results Table -->
+    <section class="card" aria-labelledby="resultsHeading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="resultsHeading">รายงานผลการแข่งขันทั้งหมด</h2>
+          <p class="section-subtitle">บันทึกชื่อกรรมการผู้รายงาน สนาม/หน้าที่ และเวลาที่ส่งผลเพื่อความโปร่งใส</p>
+        </div>
+      </div>
+
+      <div class="chip-row" id="sportFilterChips"></div>
+
+      <div class="filters-toolbar">
+        <input type="search" id="searchInput" class="input" placeholder="ค้นหาชื่อรายการ, รุ่น, กรรมการ, สนาม...">
+        <select id="winnerFilterSelect" class="select" aria-label="กรองตามผู้ชนะ">
+          <option value="all">ผู้ชนะ: ทั้งหมด</option>
+          <option value="red">สีแดงชนะ</option>
+          <option value="green">สีเขียวชนะ</option>
+          <option value="draw">เสมอ</option>
+        </select>
+      </div>
+
+      <div id="resultsEmptyState" class="empty-state">
+        <strong>ยังไม่มีผลการแข่งขันที่บันทึก</strong>
+        <p>กดปุ่ม "กรรมการรายงานผล" หรือ "+ บันทึกผลการแข่งขัน" เพื่อเริ่มบันทึกคะแนนรายการแรก</p>
+      </div>
+
+      <div class="table-wrap" id="resultsTableWrap" style="display: none;">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>ประเภทกีฬา</th>
+              <th>รายการ / รุ่น</th>
+              <th class="num">สีแดง</th>
+              <th class="num">สีเขียว</th>
+              <th class="center">ผลการแข่งขัน</th>
+              <th>กรรมการผู้รายงาน</th>
+              <th>หมายเหตุ</th>
+              <th class="center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Quick Bar -->
+  <nav class="mobile-bottom-bar" aria-label="เมนูด่วนสำหรับกรรมการ">
+    <button type="button" class="btn btn-referee" id="mobileRefereeBtn">กรรมการรายงานผล</button>
+    <button type="button" class="btn btn-primary" id="mobileAddEventBtn">+ บันทึกผล</button>
+  </nav>
+
+  <!-- Add/Edit Event Modal (Bottom Sheet on Mobile) -->
+  <div class="modal-backdrop" id="eventModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="eventModalTitle">บันทึกผลการแข่งขัน</h2>
+        <button type="button" class="modal-close" id="closeEventModalBtn" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="eventForm" novalidate style="display: flex; flex-direction: column; min-height: 0; flex: 1;">
+        <div class="modal-body">
+          <div class="inline-error" id="eventFormError"></div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="eventSportSelect">ประเภทกีฬา *</label>
+              <select id="eventSportSelect" class="select" required></select>
+            </div>
+            <div class="field">
+              <label for="eventLevelInput">ระดับชั้น / รุ่น</label>
+              <input type="text" id="eventLevelInput" class="input" placeholder="เช่น ประถม ชาย, อนุบาล หญิง">
+              <div class="quick-presets" id="levelQuickPresets"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="eventNameInput">ชื่อรายการแข่งขัน *</label>
+            <input type="text" id="eventNameInput" class="input" placeholder="เช่น วิ่ง 100 เมตร, ฟุตบอล ประถม ชาย" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="redScoreInput" style="color: var(--red-dark);">คะแนนสีแดง *</label>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" data-step-target="redScoreInput" data-step="-1" aria-label="ลดคะแนนสีแดง">&minus;</button>
+                <input type="number" id="redScoreInput" class="input stepper-input" inputmode="numeric" min="0" value="0" required>
+                <button type="button" class="stepper-btn" data-step-target="redScoreInput" data-step="1" aria-label="เพิ่มคะแนนสีแดง">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="greenScoreInput" style="color: var(--green-dark);">คะแนนสีเขียว *</label>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" data-step-target="greenScoreInput" data-step="-1" aria-label="ลดคะแนนสีเขียว">&minus;</button>
+                <input type="number" id="greenScoreInput" class="input stepper-input" inputmode="numeric" min="0" value="0" required>
+                <button type="button" class="stepper-btn" data-step-target="greenScoreInput" data-step="1" aria-label="เพิ่มคะแนนสีเขียว">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="backup-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h3>เหรียญรางวัล (คำนวณอัตโนมัติ / แก้ไขได้)</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="autoCalcMedalsBtn">คำนวณจากคะแนน</button>
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <div style="font-size: 0.8125rem; font-weight: 700; color: var(--red-dark); margin-bottom: 6px;">สีแดง (ทอง / เงิน / ทองแดง)</div>
+                <div class="medal-input-grid">
+                  <input type="number" id="redGoldInput" class="input center" inputmode="numeric" min="0" value="0" aria-label="เหรียญทองสีแดง" title="ทอง">
+                  <input type="number" id="redSilverInput" class="input center" inputmode="numeric" min="0" value="0" aria-label="เหรียญเงินสีแดง" title="เงิน">
+                  <input type="number" id="redBronzeInput" class="input center" inputmode="numeric" min="0" value="0" aria-label="เหรียญทองแดงสีแดง" title="ทองแดง">
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 0.8125rem; font-weight: 700; color: var(--green-dark); margin-bottom: 6px;">สีเขียว (ทอง / เงิน / ทองแดง)</div>
+                <div class="medal-input-grid">
+                  <input type="number" id="greenGoldInput" class="input center" inputmode="numeric" min="0" value="0" aria-label="เหรียญทองสีเขียว" title="ทอง">
+                  <input type="number" id="greenSilverInput" class="input center" inputmode="numeric" min="0" value="0" aria-label="เหรียญเงินสีเขียว" title="เงิน">
+                  <input type="number" id="greenBronzeInput" class="input center" inputmode="numeric" min="0" value="0" aria-label="เหรียญทองแดงสีเขียว" title="ทองแดง">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="reporterNameInput">ชื่อกรรมการผู้รายงาน</label>
+              <input type="text" id="reporterNameInput" class="input" placeholder="เช่น ครูสมชาย">
+            </div>
+            <div class="field">
+              <label for="reporterStationInput">สนาม / หน้าที่</label>
+              <input type="text" id="reporterStationInput" class="input" placeholder="เช่น สนามฟุตบอล 1, เส้นชัยกรีฑา">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="eventNoteInput">หมายเหตุเพิ่มเติม</label>
+            <input type="text" id="eventNoteInput" class="input" placeholder="เช่น ชนะจุดโทษ, ทำลายสถิติเดิม">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelEventBtn">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" id="saveEventBtn">บันทึกผลการแข่งขัน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-backdrop" id="deleteModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">ยืนยันการลบรายการ</h2>
+        <button type="button" class="modal-close" id="closeDeleteModalBtn" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0;">ต้องการลบผลการแข่งขันรายการ <strong id="deleteEventLabel"></strong> ใช่หรือไม่? คะแนนรวมและเหรียญรางวัลจะคำนวณใหม่อัตโนมัติ</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">ลบรายการ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Export & Import Modal -->
+  <div class="modal-backdrop" id="backupModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal" style="max-width: 560px;">
+      <div class="modal-header">
+        <h2 id="backupModalTitle">สำรองและรวมข้อมูล (Export / Import)</h2>
+        <button type="button" class="modal-close" id="closeBackupBtn" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="backupStatus" class="backup-status" role="status"></div>
+
+        <div class="backup-section">
+          <h3>1. ส่งออกข้อมูล (Export)</h3>
+          <p class="backup-desc" id="backupSummaryDesc">ส่งออกเป็นไฟล์ JSON หรือคัดลอกข้อความเพื่อส่งต่อให้โต๊ะกลาง</p>
+          <div class="backup-actions-row">
+            <button type="button" class="btn btn-primary" id="exportJsonBtn">ดาวน์โหลดไฟล์สำรอง (.json)</button>
+            <button type="button" class="btn btn-secondary" id="copyJsonBtn">คัดลอกข้อมูล JSON</button>
+          </div>
+        </div>
+
+        <div class="backup-section">
+          <h3>2. นำเข้าและรวมข้อมูล (Import)</h3>
+          <p class="backup-desc">เลือกไฟล์สำรอง (.json) จากเครื่องอื่น หรือวางข้อความ JSON ที่คัดลอกมาเพื่อรวมผลเข้าสู่ระบบ</p>
+
+          <div class="field">
+            <label for="importModeSelect">รูปแบบการนำเข้า</label>
+            <select id="importModeSelect" class="select">
+              <option value="merge">รวมเข้ากับข้อมูลเดิม (ไม่ลบรายการที่มีอยู่ — แนะนำสำหรับรวมผลหลายสนาม)</option>
+              <option value="replace">แทนที่ข้อมูลทั้งหมดด้วยไฟล์นำเข้า</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="importFileInput">เลือกไฟล์สำรอง (.json)</label>
+            <input type="file" id="importFileInput" class="backup-file-input" accept=".json,application/json">
+          </div>
+
+          <div class="field">
+            <label for="importJsonTextarea">หรือวางข้อความ JSON ที่นี่</label>
+            <textarea id="importJsonTextarea" class="input backup-textarea" placeholder='วางข้อมูล JSON ที่นี่ เช่น {"version":1,"customSports":[],"events":[...]}'></textarea>
+          </div>
+
+          <div class="backup-actions-row">
+            <button type="button" class="btn btn-referee" id="importJsonTextBtn">นำเข้าข้อมูลจากข้อความ</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="closeBackupFooterBtn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sheets Connection & Installation Modal -->
+  <div class="modal-backdrop" id="sheetsModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetsModalTitle">
+    <div class="modal" style="max-width: 640px;">
+      <div class="modal-header">
+        <h2 id="sheetsModalTitle">เชื่อมต่อ Google Sheets (ออนไลน์หลายเครื่อง)</h2>
+        <button type="button" class="modal-close" id="closeSheetsBtn" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="sheetsStatus" class="backup-status" role="status"></div>
+
+        <div class="backup-section">
+          <h3>1. ตั้งค่าการเชื่อมต่อ (Web App URL)</h3>
+          <div class="sheets-status-row">
+            <span id="sheetsConnBadge" class="badge badge-draw">ยังไม่เชื่อมต่อ (บันทึกในเครื่อง)</span>
+            <span id="sheetsLastSyncText" class="muted-text" style="font-size: 0.8125rem;">ยังไม่เคยซิงก์ข้อมูล</span>
+          </div>
+
+          <div class="field">
+            <label for="sheetsUrlInput">ลิงก์ Google Apps Script Web App URL</label>
+            <input type="url" id="sheetsUrlInput" class="input" placeholder="วาง Web app URL ที่ได้จากการ Deploy (ลงท้ายด้วย /exec)" autocomplete="off">
+          </div>
+
+          <div class="backup-actions-row">
+            <button type="button" class="btn btn-primary" id="saveSheetsUrlBtn">บันทึกและทดสอบเชื่อมต่อ</button>
+            <button type="button" class="btn btn-referee" id="pullSheetsBtn">ดึงผลล่าสุดจาก Sheets</button>
+            <button type="button" class="btn btn-secondary" id="pushSheetsBtn">ส่งผลทั้งหมดขึ้น Sheets</button>
+            <button type="button" class="btn btn-secondary" id="disconnectSheetsBtn">ยกเลิกการเชื่อมต่อ</button>
+          </div>
+          <p class="backup-desc">เมื่อเชื่อมต่อแล้ว การเพิ่ม แก้ไข หรือลบผลการแข่งขัน รวมถึงการเพิ่มชนิดกีฬาใหม่ จะส่งข้อมูลไปบันทึกบน Google Sheets อัตโนมัติ (ใช้งานเต็มรูปแบบเมื่อดาวน์โหลดไฟล์ <code>index.html</code> ไปเปิดบนเบราว์เซอร์จริง)</p>
+        </div>
+
+        <div class="backup-section">
+          <h3>2. ขั้นตอนการติดตั้ง Google Sheets (ทำครั้งเดียว)</h3>
+          <ol class="sheets-steps">
+            <li>สร้างไฟล์ <strong>Google Sheets</strong> ใหม่ในบัญชี Google ของโรงเรียน</li>
+            <li>ไปที่เมนู <strong>ส่วนขยาย (Extensions) &gt; Apps Script</strong></li>
+            <li>ลบโค้ดเดิมออกทั้งหมด แล้วคัดลอกโค้ด <strong>Google Apps Script</strong> ด้านล่างไปวาง จากนั้นกดปุ่ม <strong>บันทึก (Save)</strong></li>
+            <li>กดปุ่ม <strong>ทำให้ใช้งานได้ (Deploy) &gt; การทำให้ใช้งานได้รายการใหม่ (New deployment)</strong> &gt; เลือกประเภท <strong>เว็บแอป (Web app)</strong></li>
+            <li>ตั้งค่า <strong>ดำเนินการในฐานะ (Execute as): ฉัน (Me)</strong> และ <strong>ผู้มีสิทธิ์เข้าถึง (Who has access): ทุกคน (Anyone)</strong> แล้วกด <strong>Deploy</strong> และอนุญาตสิทธิ์</li>
+            <li>คัดลอก <strong>Web app URL</strong> (ลงท้ายด้วย <code>/exec</code>) มาวางในช่องด้านบน แล้วแจกจ่ายให้กรรมการทุกเครื่อง</li>
+          </ol>
+
+          <div class="field">
+            <label for="appsScriptCode">โค้ด Google Apps Script (คัดลอกไปวางใน Code.gs)</label>
+            <textarea id="appsScriptCode" class="sheets-code-box" readonly></textarea>
+          </div>
+          <div class="backup-actions-row">
+            <button type="button" class="btn btn-secondary" id="copyAppsScriptBtn">คัดลอกโค้ด Apps Script</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="closeSheetsFooterBtn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_SPORTS = ['อนุบาล', 'พื้นบ้าน', 'ฟุตบอล', 'วอลเลย์บอล', 'เปตอง', 'กรีฑา'];
+      const STORAGE_KEY = 'bannaphin_sportsday_results_v1';
+      const CUSTOM_SPORTS_KEY = 'bannaphin_sportsday_custom_sports_v1';
+      const SHEETS_URL_KEY = 'bannaphin_sportsday_sheets_url_v1';
+      const numFmt = new Intl.NumberFormat('th-TH');
+
+      const FOOTBALL_DIVISIONS = ['ประถม ชาย', 'ประถม หญิง', 'มัธยม ชาย', 'มัธยม หญิง'];
+      const VOLLEYBALL_DIVISIONS = ['ประถม ชาย', 'ประถม หญิง', 'มัธยม ชาย', 'มัธยม หญิง'];
+      const PETANQUE_DIVISIONS = ['ประถม ผสม', 'มัธยม ผสม'];
+
+      const ATHLETICS_DIVISIONS = [
+        { group: 'อนุบาล', name: 'วิ่ง 50 เมตร', level: 'อนุบาล ชาย' },
+        { group: 'อนุบาล', name: 'วิ่ง 50 เมตร', level: 'อนุบาล หญิง' },
+        { group: 'อนุบาล', name: 'วิ่งผลัด 4x50 เมตร', level: 'อนุบาล ชาย' },
+        { group: 'อนุบาล', name: 'วิ่งผลัด 4x50 เมตร', level: 'อนุบาล หญิง' },
+        ...['ประถมต้น', 'ประถมปลาย', 'มัธยม'].flatMap(grp =>
+          ['วิ่ง 60 เมตร', 'วิ่ง 100 เมตร', 'วิ่ง 200 เมตร', 'วิ่งผลัด 4x100 เมตร'].flatMap(dist => [
+            { group: grp, name: dist, level: grp + ' ชาย' },
+            { group: grp, name: dist, level: grp + ' หญิง' }
+          ])
+        )
+      ];
+
+      function loadSports() {
+        const list = [...DEFAULT_SPORTS];
+        try {
+          const saved = JSON.parse(localStorage.getItem(CUSTOM_SPORTS_KEY) || '[]');
+          if (Array.isArray(saved)) {
+            saved.forEach(s => {
+              const clean = typeof s === 'string' ? s.trim() : '';
+              if (clean && !list.includes(clean)) list.push(clean);
+            });
+          }
+        } catch (e) {}
+        return list;
+      }
+
+      function saveCustomSports() {
+        try {
+          const custom = SPORTS.filter(s => !DEFAULT_SPORTS.includes(s));
+          localStorage.setItem(CUSTOM_SPORTS_KEY, JSON.stringify(custom));
+        } catch (e) {}
+      }
+
+      function loadEvents() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          return Array.isArray(saved) ? saved : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveEvents() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+        } catch (e) {}
+      }
+
+      function loadSheetsUrl() {
+        try {
+          return (localStorage.getItem(SHEETS_URL_KEY) || '').trim();
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function saveSheetsUrl(url) {
+        sheetsWebAppUrl = (url || '').trim();
+        try {
+          if (sheetsWebAppUrl) localStorage.setItem(SHEETS_URL_KEY, sheetsWebAppUrl);
+          else localStorage.removeItem(SHEETS_URL_KEY);
+        } catch (e) {}
+      }
+
+      const SPORTS = loadSports();
+      let events = loadEvents();
+      let sheetsWebAppUrl = loadSheetsUrl();
+      let lastSheetsSyncAt = '';
+
+      let activeSportFilter = 'ทั้งหมด';
+      let activeAthleticsGroup = 'ทั้งหมด';
+      let editingId = null;
+      let pendingDeleteId = null;
+      let medalsManuallyEdited = false;
+      let sportChart = null;
+
+      // DOM refs
+      const eventModalBackdrop = document.getElementById('eventModalBackdrop');
+      const eventModalTitle = document.getElementById('eventModalTitle');
+      const eventForm = document.getElementById('eventForm');
+      const eventFormError = document.getElementById('eventFormError');
+      const eventSportSelect = document.getElementById('eventSportSelect');
+      const eventLevelInput = document.getElementById('eventLevelInput');
+      const eventNameInput = document.getElementById('eventNameInput');
+      const redScoreInput = document.getElementById('redScoreInput');
+      const greenScoreInput = document.getElementById('greenScoreInput');
+      const redGoldInput = document.getElementById('redGoldInput');
+      const redSilverInput = document.getElementById('redSilverInput');
+      const redBronzeInput = document.getElementById('redBronzeInput');
+      const greenGoldInput = document.getElementById('greenGoldInput');
+      const greenSilverInput = document.getElementById('greenSilverInput');
+      const greenBronzeInput = document.getElementById('greenBronzeInput');
+      const reporterNameInput = document.getElementById('reporterNameInput');
+      const reporterStationInput = document.getElementById('reporterStationInput');
+      const eventNoteInput = document.getElementById('eventNoteInput');
+      const levelQuickPresets = document.getElementById('levelQuickPresets');
+
+      const deleteModalBackdrop = document.getElementById('deleteModalBackdrop');
+      const deleteEventLabelEl = document.getElementById('deleteEventLabel');
+
+      const backupModalBackdrop = document.getElementById('backupModalBackdrop');
+      const backupStatusEl = document.getElementById('backupStatus');
+      const backupSummaryDescEl = document.getElementById('backupSummaryDesc');
+      const importModeSelect = document.getElementById('importModeSelect');
+      const importFileInput = document.getElementById('importFileInput');
+      const importJsonTextarea = document.getElementById('importJsonTextarea');
+
+      const sheetsModalBackdrop = document.getElementById('sheetsModalBackdrop');
+      const sheetsStatusEl = document.getElementById('sheetsStatus');
+      const sheetsConnBadgeEl = document.getElementById('sheetsConnBadge');
+      const sheetsLastSyncTextEl = document.getElementById('sheetsLastSyncText');
+      const sheetsUrlInput = document.getElementById('sheetsUrlInput');
+      const appsScriptCodeEl = document.getElementById('appsScriptCode');
+      const sheetsDotDesktopEl = document.getElementById('sheetsDotDesktop');
+      const sheetsDotMobileEl = document.getElementById('sheetsDotMobile');
+
+      const searchInput = document.getElementById('searchInput');
+      const winnerFilterSelect = document.getElementById('winnerFilterSelect');
+      const newSportInput = document.getElementById('newSportInput');
+      const addSportError = document.getElementById('addSportError');
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function computeDefaultMedals(redScore, greenScore) {
+        if (redScore > greenScore) {
+          return { redGold: 1, redSilver: 0, redBronze: 0, greenGold: 0, greenSilver: 1, greenBronze: 0 };
+        }
+        if (greenScore > redScore) {
+          return { redGold: 0, redSilver: 1, redBronze: 0, greenGold: 1, greenSilver: 0, greenBronze: 0 };
+        }
+        return { redGold: 0, redSilver: 0, redBronze: 0, greenGold: 0, greenSilver: 0, greenBronze: 0 };
+      }
+
+      function getEventMedals(ev) {
+        if (ev.medals && typeof ev.medals === 'object') {
+          return {
+            redGold: Number(ev.medals.redGold) || 0,
+            redSilver: Number(ev.medals.redSilver) || 0,
+            redBronze: Number(ev.medals.redBronze) || 0,
+            greenGold: Number(ev.medals.greenGold) || 0,
+            greenSilver: Number(ev.medals.greenSilver) || 0,
+            greenBronze: Number(ev.medals.greenBronze) || 0
+          };
+        }
+        return computeDefaultMedals(Number(ev.redScore) || 0, Number(ev.greenScore) || 0);
+      }
+
+      function formatTimeThai(iso) {
+        if (!iso) return '';
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '';
+          return d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function renderSportOptions() {
+        const prev = eventSportSelect.value;
+        eventSportSelect.innerHTML = SPORTS.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+        if (prev && SPORTS.includes(prev)) eventSportSelect.value = prev;
+      }
+
+      function renderQuickLevelPresets(sport) {
+        let list = ['อนุบาล', 'ประถมต้น', 'ประถมปลาย', 'มัธยม'];
+        if (sport === 'ฟุตบอล' || sport === 'วอลเลย์บอล') list = FOOTBALL_DIVISIONS;
+        else if (sport === 'เปตอง') list = PETANQUE_DIVISIONS;
+        else if (sport === 'กรีฑา') list = ['อนุบาล ชาย', 'อนุบาล หญิง', 'ประถมต้น ชาย', 'ประถมต้น หญิง', 'ประถมปลาย ชาย', 'ประถมปลาย หญิง', 'มัธยม ชาย', 'มัธยม หญิง'];
+        levelQuickPresets.innerHTML = list.map(lv =>
+          `<button type="button" class="preset-btn" data-preset-level="${escapeHtml(lv)}">${escapeHtml(lv)}</button>`
+        ).join('');
+      }
+
+      function renderScoreboardAndMedals() {
+        let redTotal = 0, greenTotal = 0;
+        let redWins = 0, greenWins = 0, draws = 0;
+        const mTot = { redGold: 0, redSilver: 0, redBronze: 0, greenGold: 0, greenSilver: 0, greenBronze: 0 };
+
+        events.forEach(ev => {
+          const r = Number(ev.redScore) || 0;
+          const g = Number(ev.greenScore) || 0;
+          redTotal += r;
+          greenTotal += g;
+          if (r > g) redWins++;
+          else if (g > r) greenWins++;
+          else draws++;
+
+          const m = getEventMedals(ev);
+          mTot.redGold += m.redGold; mTot.redSilver += m.redSilver; mTot.redBronze += m.redBronze;
+          mTot.greenGold += m.greenGold; mTot.greenSilver += m.greenSilver; mTot.greenBronze += m.greenBronze;
+        });
+
+        document.getElementById('redTotalScore').textContent = numFmt.format(redTotal);
+        document.getElementById('greenTotalScore').textContent = numFmt.format(greenTotal);
+        document.getElementById('redLeadTag').textContent = numFmt.format(redWins) + ' รายการชนะ';
+        document.getElementById('greenLeadTag').textContent = numFmt.format(greenWins) + ' รายการชนะ';
+        document.getElementById('redScoreDetail').textContent = 'ชนะ ' + numFmt.format(redWins) + ' • เสมอ ' + numFmt.format(draws) + ' รายการ';
+        document.getElementById('greenScoreDetail').textContent = 'ชนะ ' + numFmt.format(greenWins) + ' • เสมอ ' + numFmt.format(draws) + ' รายการ';
+        document.getElementById('totalEventsKpi').textContent = numFmt.format(events.length);
+        document.getElementById('totalSportsKpi').textContent = numFmt.format(SPORTS.length);
+        document.getElementById('totalGoldKpi').textContent = numFmt.format(mTot.redGold) + ' / ' + numFmt.format(mTot.greenGold);
+
+        const leaderBadge = document.getElementById('leaderStatusBadge');
+        const diffLabel = document.getElementById('scoreDiffLabel');
+        if (events.length === 0) {
+          leaderBadge.className = 'badge badge-draw';
+          leaderBadge.textContent = 'ยังไม่มีคะแนนบันทึก';
+          diffLabel.textContent = 'รอบันทึกผล';
+        } else if (redTotal > greenTotal) {
+          leaderBadge.className = 'badge badge-red';
+          leaderBadge.textContent = 'สีแดงนำ +' + numFmt.format(redTotal - greenTotal) + ' คะแนน';
+          diffLabel.textContent = 'สีแดงนำอยู่ ' + numFmt.format(redTotal - greenTotal) + ' คะแนน';
+        } else if (greenTotal > redTotal) {
+          leaderBadge.className = 'badge badge-green';
+          leaderBadge.textContent = 'สีเขียวนำ +' + numFmt.format(greenTotal - redTotal) + ' คะแนน';
+          diffLabel.textContent = 'สีเขียวนำอยู่ ' + numFmt.format(greenTotal - redTotal) + ' คะแนน';
+        } else {
+          leaderBadge.className = 'badge badge-draw';
+          leaderBadge.textContent = 'คะแนนเสมอกัน';
+          diffLabel.textContent = 'คะแนนเท่ากัน';
+        }
+
+        const sum = redTotal + greenTotal;
+        const redPct = sum > 0 ? Math.round((redTotal / sum) * 100) : 50;
+        const greenPct = 100 - redPct;
+        document.getElementById('redShareLabel').textContent = 'สีแดง ' + redPct + '%';
+        document.getElementById('greenShareLabel').textContent = 'สีเขียว ' + greenPct + '%';
+        document.getElementById('scoreBarRed').style.width = redPct + '%';
+        document.getElementById('scoreBarGreen').style.width = greenPct + '%';
+
+        // Overall Medals Table
+        const teams = [
+          { name: 'สีแดง', cls: 'badge-red', g: mTot.redGold, s: mTot.redSilver, b: mTot.redBronze, total: mTot.redGold + mTot.redSilver + mTot.redBronze },
+          { name: 'สีเขียว', cls: 'badge-green', g: mTot.greenGold, s: mTot.greenSilver, b: mTot.greenBronze, total: mTot.greenGold + mTot.greenSilver + mTot.greenBronze }
+        ].sort((a, b) => (b.g - a.g) || (b.s - a.s) || (b.b - a.b));
+
+        document.getElementById('medalOverallBody').innerHTML = teams.map((t, idx) => `
+          <tr>
+            <td data-label="อันดับ"><strong>#${idx + 1}</strong></td>
+            <td data-label="สี"><span class="badge ${t.cls}">${t.name}</span></td>
+            <td data-label="ทอง" class="center"><span class="medal-pill medal-gold">${numFmt.format(t.g)}</span></td>
+            <td data-label="เงิน" class="center"><span class="medal-pill medal-silver">${numFmt.format(t.s)}</span></td>
+            <td data-label="ทองแดง" class="center"><span class="medal-pill medal-bronze">${numFmt.format(t.b)}</span></td>
+            <td data-label="รวมเหรียญ" class="num"><strong>${numFmt.format(t.total)}</strong></td>
+          </tr>
+        `).join('');
+
+        // Medals by Sport
+        document.getElementById('medalBySportBody').innerHTML = SPORTS.map(sport => {
+          const list = events.filter(ev => ev.sport === sport);
+          let rg = 0, rs = 0, rb = 0, gg = 0, gs = 0, gb = 0;
+          list.forEach(ev => {
+            const m = getEventMedals(ev);
+            rg += m.redGold; rs += m.redSilver; rb += m.redBronze;
+            gg += m.greenGold; gs += m.greenSilver; gb += m.greenBronze;
+          });
+          return `
+            <tr>
+              <td data-label="ประเภทกีฬา"><strong>${escapeHtml(sport)}</strong></td>
+              <td data-label="สีแดง">
+                <span class="medal-pill medal-gold">ท ${numFmt.format(rg)}</span>
+                <span class="medal-pill medal-silver">ง ${numFmt.format(rs)}</span>
+                <span class="medal-pill medal-bronze">ด ${numFmt.format(rb)}</span>
+              </td>
+              <td data-label="สีเขียว">
+                <span class="medal-pill medal-gold">ท ${numFmt.format(gg)}</span>
+                <span class="medal-pill medal-silver">ง ${numFmt.format(gs)}</span>
+                <span class="medal-pill medal-bronze">ด ${numFmt.format(gb)}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderCategoriesAndAwards() {
+        const stats = SPORTS.map(sport => {
+          const list = events.filter(ev => ev.sport === sport);
+          const red = list.reduce((a, b) => a + (Number(b.redScore) || 0), 0);
+          const green = list.reduce((a, b) => a + (Number(b.greenScore) || 0), 0);
+          return { sport, count: list.length, red, green };
+        });
+
+        document.getElementById('categorySummaryBody').innerHTML = stats.map(st => {
+          let lead = '<span class="badge badge-draw">รอผล</span>';
+          if (st.count > 0) {
+            if (st.red > st.green) lead = '<span class="badge badge-red">สีแดง</span>';
+            else if (st.green > st.red) lead = '<span class="badge badge-green">สีเขียว</span>';
+            else lead = '<span class="badge badge-draw">เสมอ</span>';
+          }
+          return `
+            <tr style="cursor: pointer;" data-filter-sport="${escapeHtml(st.sport)}">
+              <td data-label="ประเภทกีฬา"><strong>${escapeHtml(st.sport)}</strong></td>
+              <td data-label="รายการ" class="num">${numFmt.format(st.count)}</td>
+              <td data-label="สีแดง" class="num" style="color: var(--red-dark); font-weight: 700;">${numFmt.format(st.red)}</td>
+              <td data-label="สีเขียว" class="num" style="color: var(--green-dark); font-weight: 700;">${numFmt.format(st.green)}</td>
+              <td data-label="ทีมนำ" class="center">${lead}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // Chart.js
+        const canvas = document.getElementById('sportChartCanvas');
+        if (window.Chart && canvas) {
+          if (sportChart) sportChart.destroy();
+          sportChart = new Chart(canvas, {
+            type: 'bar',
+            data: {
+              labels: stats.map(s => s.sport),
+              datasets: [
+                { label: 'สีแดง', data: stats.map(s => s.red), backgroundColor: '#dc2626', borderRadius: 6 },
+                { label: 'สีเขียว', data: stats.map(s => s.green), backgroundColor: '#16a34a', borderRadius: 6 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'top' } },
+              scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+          });
+        }
+
+        // Awards Summary
+        let redSportChamps = 0, greenSportChamps = 0;
+        let redEventWins = 0, greenEventWins = 0;
+        let redTotal = 0, greenTotal = 0;
+
+        stats.forEach(st => {
+          redTotal += st.red; greenTotal += st.green;
+          if (st.count > 0) {
+            if (st.red > st.green) redSportChamps++;
+            else if (st.green > st.red) greenSportChamps++;
+          }
+        });
+        events.forEach(ev => {
+          const r = Number(ev.redScore) || 0;
+          const g = Number(ev.greenScore) || 0;
+          if (r > g) redEventWins++;
+          else if (g > r) greenEventWins++;
+        });
+
+        const champDesc = document.getElementById('overallChampionDesc');
+        const champBadge = document.getElementById('overallChampionBadge');
+        if (events.length === 0) {
+          champDesc.textContent = 'รอบันทึกผลการแข่งขัน';
+          champBadge.className = 'badge badge-draw';
+          champBadge.textContent = 'รอผลคะแนน';
+        } else if (redTotal > greenTotal) {
+          champDesc.textContent = 'สีแดงทำคะแนนรวมสูงสุด ' + numFmt.format(redTotal) + ' ต่อ ' + numFmt.format(greenTotal) + ' คะแนน';
+          champBadge.className = 'badge badge-red';
+          champBadge.textContent = 'ชนะเลิศ: สีแดง';
+        } else if (greenTotal > redTotal) {
+          champDesc.textContent = 'สีเขียวทำคะแนนรวมสูงสุด ' + numFmt.format(greenTotal) + ' ต่อ ' + numFmt.format(redTotal) + ' คะแนน';
+          champBadge.className = 'badge badge-green';
+          champBadge.textContent = 'ชนะเลิศ: สีเขียว';
+        } else {
+          champDesc.textContent = 'ทั้งสองสีมีคะแนนรวมเท่ากันที่ ' + numFmt.format(redTotal) + ' คะแนน';
+          champBadge.className = 'badge badge-gold';
+          champBadge.textContent = 'ครองแชมป์ร่วม';
+        }
+
+        document.getElementById('awardsSummaryBody').innerHTML = `
+          <tr>
+            <td data-label="สี"><span class="badge badge-red">สีแดง</span></td>
+            <td data-label="แชมป์ประเภทกีฬา" class="num"><strong>${numFmt.format(redSportChamps)}</strong></td>
+            <td data-label="ชนะเลิศรายการ" class="num">${numFmt.format(redEventWins)}</td>
+            <td data-label="รองชนะเลิศรายการ" class="num">${numFmt.format(greenEventWins)}</td>
+            <td data-label="คะแนนรวม" class="num"><strong>${numFmt.format(redTotal)}</strong></td>
+          </tr>
+          <tr>
+            <td data-label="สี"><span class="badge badge-green">สีเขียว</span></td>
+            <td data-label="แชมป์ประเภทกีฬา" class="num"><strong>${numFmt.format(greenSportChamps)}</strong></td>
+            <td data-label="ชนะเลิศรายการ" class="num">${numFmt.format(greenEventWins)}</td>
+            <td data-label="รองชนะเลิศรายการ" class="num">${numFmt.format(redEventWins)}</td>
+            <td data-label="คะแนนรวม" class="num"><strong>${numFmt.format(greenTotal)}</strong></td>
+          </tr>
+        `;
+
+        document.getElementById('sportChampionCards').innerHTML = stats.map(st => {
+          let label = '<span class="badge badge-draw">รอบันทึกผล</span>';
+          if (st.count > 0) {
+            if (st.red > st.green) label = '<span class="badge badge-red">แชมป์: สีแดง</span>';
+            else if (st.green > st.red) label = '<span class="badge badge-green">แชมป์: สีเขียว</span>';
+            else label = '<span class="badge badge-gold">เสมอกัน</span>';
+          }
+          return `
+            <div class="award-mini-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong>${escapeHtml(st.sport)}</strong>
+                ${label}
+              </div>
+              <div class="muted-text" style="font-size: 0.8125rem;">สีแดง ${numFmt.format(st.red)} &bull; สีเขียว ${numFmt.format(st.green)} (${numFmt.format(st.count)} รายการ)</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderDivisionTable(tbodyId, sport, divisions) {
+        document.getElementById(tbodyId).innerHTML = divisions.map(div => {
+          const matched = events.filter(ev => ev.sport === sport && (ev.level === div || ev.name.includes(div)));
+          const r = matched.reduce((a, b) => a + (Number(b.redScore) || 0), 0);
+          const g = matched.reduce((a, b) => a + (Number(b.greenScore) || 0), 0);
+          let status = '<span class="badge badge-draw">รอแข่ง</span>';
+          if (matched.length > 0) {
+            if (r > g) status = '<span class="badge badge-red">สีแดงชนะ</span>';
+            else if (g > r) status = '<span class="badge badge-green">สีเขียวชนะ</span>';
+            else status = '<span class="badge badge-draw">เสมอ</span>';
+          }
+          return `
+            <tr>
+              <td data-label="รุ่นการแข่งขัน"><strong>${escapeHtml(div)}</strong></td>
+              <td data-label="สีแดง" class="num">${numFmt.format(r)}</td>
+              <td data-label="สีเขียว" class="num">${numFmt.format(g)}</td>
+              <td data-label="สถานะ" class="center">${status}</td>
+              <td data-label="จัดการ" class="center">
+                <button type="button" class="btn btn-secondary btn-sm" data-quick-sport="${escapeHtml(sport)}" data-quick-name="${escapeHtml(sport + ' ' + div)}" data-quick-level="${escapeHtml(div)}">+ บันทึกผล</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderAthleticsTable() {
+        const list = activeAthleticsGroup === 'ทั้งหมด'
+          ? ATHLETICS_DIVISIONS
+          : ATHLETICS_DIVISIONS.filter(d => d.group === activeAthleticsGroup);
+
+        document.getElementById('athleticsDivBody').innerHTML = list.map(d => {
+          const matched = events.filter(ev => ev.sport === 'กรีฑา' && ev.level === d.level && ev.name.includes(d.name));
+          const r = matched.reduce((a, b) => a + (Number(b.redScore) || 0), 0);
+          const g = matched.reduce((a, b) => a + (Number(b.greenScore) || 0), 0);
+          let status = '<span class="badge badge-draw">รอแข่ง</span>';
+          if (matched.length > 0) {
+            if (r > g) status = '<span class="badge badge-red">สีแดงชนะ</span>';
+            else if (g > r) status = '<span class="badge badge-green">สีเขียวชนะ</span>';
+            else status = '<span class="badge badge-draw">เสมอ</span>';
+          }
+          return `
+            <tr>
+              <td data-label="รายการ / รุ่น"><strong>${escapeHtml(d.name)}</strong> (${escapeHtml(d.level)})</td>
+              <td data-label="ช่วงชั้น">${escapeHtml(d.group)}</td>
+              <td data-label="สีแดง" class="num">${numFmt.format(r)}</td>
+              <td data-label="สีเขียว" class="num">${numFmt.format(g)}</td>
+              <td data-label="สถานะ" class="center">${status}</td>
+              <td data-label="จัดการ" class="center">
+                <button type="button" class="btn btn-secondary btn-sm" data-quick-sport="กรีฑา" data-quick-name="${escapeHtml(d.name + ' ' + d.level)}" data-quick-level="${escapeHtml(d.level)}">+ บันทึกผล</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderFilterChipsAndTable() {
+        const chips = ['ทั้งหมด', ...SPORTS];
+        if (!chips.includes(activeSportFilter)) activeSportFilter = 'ทั้งหมด';
+        document.getElementById('sportFilterChips').innerHTML = chips.map(c =>
+          `<button type="button" class="chip ${c === activeSportFilter ? 'is-active' : ''}" data-chip-sport="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        ).join('');
+
+        const q = searchInput.value.trim().toLowerCase();
+        const wf = winnerFilterSelect.value;
+
+        const filtered = events.filter(ev => {
+          if (activeSportFilter !== 'ทั้งหมด' && ev.sport !== activeSportFilter) return false;
+          const r = Number(ev.redScore) || 0;
+          const g = Number(ev.greenScore) || 0;
+          if (wf === 'red' && !(r > g)) return false;
+          if (wf === 'green' && !(g > r)) return false;
+          if (wf === 'draw' && !(r === g)) return false;
+          if (q) {
+            const hay = [ev.sport, ev.name, ev.level, ev.reporter, ev.reporterStation, ev.note].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const emptyEl = document.getElementById('resultsEmptyState');
+        const wrapEl = document.getElementById('resultsTableWrap');
+        if (filtered.length === 0) {
+          emptyEl.style.display = 'block';
+          wrapEl.style.display = 'none';
+          return;
+        }
+        emptyEl.style.display = 'none';
+        wrapEl.style.display = 'block';
+
+        document.getElementById('resultsTableBody').innerHTML = filtered.map(ev => {
+          const r = Number(ev.redScore) || 0;
+          const g = Number(ev.greenScore) || 0;
+          const resBadge = r > g
+            ? '<span class="badge badge-red">สีแดงชนะ</span>'
+            : g > r
+              ? '<span class="badge badge-green">สีเขียวชนะ</span>'
+              : '<span class="badge badge-draw">เสมอ</span>';
+          const repParts = [ev.reporter, ev.reporterStation, formatTimeThai(ev.reportedAt)].filter(Boolean);
+          return `
+            <tr>
+              <td data-label="ประเภทกีฬา"><span class="badge badge-draw">${escapeHtml(ev.sport)}</span></td>
+              <td data-label="รายการ / รุ่น"><strong>${escapeHtml(ev.name)}</strong>${ev.level ? '<div class="muted-text" style="font-size:0.8rem;">' + escapeHtml(ev.level) + '</div>' : ''}</td>
+              <td data-label="สีแดง" class="num" style="color:var(--red-dark);font-weight:700;">${numFmt.format(r)}</td>
+              <td data-label="สีเขียว" class="num" style="color:var(--green-dark);font-weight:700;">${numFmt.format(g)}</td>
+              <td data-label="ผลการแข่งขัน" class="center">${resBadge}</td>
+              <td data-label="กรรมการผู้รายงาน">${repParts.length ? escapeHtml(repParts.join(' • ')) : '<span class="muted-text">-</span>'}</td>
+              <td data-label="หมายเหตุ">${ev.note ? escapeHtml(ev.note) : '<span class="muted-text">-</span>'}</td>
+              <td data-label="จัดการ" class="center">
+                <div style="display:inline-flex; gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-edit-id="${escapeHtml(ev.id)}">แก้ไข</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-delete-id="${escapeHtml(ev.id)}">ลบ</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderSportOptions();
+        renderScoreboardAndMedals();
+        renderCategoriesAndAwards();
+        renderDivisionTable('footballDivBody', 'ฟุตบอล', FOOTBALL_DIVISIONS);
+        renderDivisionTable('volleyballDivBody', 'วอลเลย์บอล', VOLLEYBALL_DIVISIONS);
+        renderDivisionTable('petanqueDivBody', 'เปตอง', PETANQUE_DIVISIONS);
+        renderAthleticsTable();
+        renderFilterChipsAndTable();
+      }
+
+      // Event Modal
+      function syncMedalsFromScoresIfAuto() {
+        if (medalsManuallyEdited) return;
+        const m = computeDefaultMedals(Number(redScoreInput.value) || 0, Number(greenScoreInput.value) || 0);
+        redGoldInput.value = m.redGold; redSilverInput.value = m.redSilver; redBronzeInput.value = m.redBronze;
+        greenGoldInput.value = m.greenGold; greenSilverInput.value = m.greenSilver; greenBronzeInput.value = m.greenBronze;
+      }
+
+      function openEventModal(opts) {
+        const o = opts || {};
+        editingId = o.editId || null;
+        medalsManuallyEdited = Boolean(editingId);
+        eventFormError.textContent = '';
+        eventFormError.classList.remove('is-visible');
+        renderSportOptions();
+
+        if (editingId) {
+          const ev = events.find(e => e.id === editingId);
+          if (!ev) return;
+          eventModalTitle.textContent = 'แก้ไขผลการแข่งขัน';
+          eventSportSelect.value = ev.sport;
+          eventLevelInput.value = ev.level || '';
+          eventNameInput.value = ev.name || '';
+          redScoreInput.value = ev.redScore;
+          greenScoreInput.value = ev.greenScore;
+          const m = getEventMedals(ev);
+          redGoldInput.value = m.redGold; redSilverInput.value = m.redSilver; redBronzeInput.value = m.redBronze;
+          greenGoldInput.value = m.greenGold; greenSilverInput.value = m.greenSilver; greenBronzeInput.value = m.greenBronze;
+          reporterNameInput.value = ev.reporter || '';
+          reporterStationInput.value = ev.reporterStation || '';
+          eventNoteInput.value = ev.note || '';
+        } else {
+          eventModalTitle.textContent = o.refereeMode ? 'กรรมการรายงานผลการแข่งขัน' : 'บันทึกผลการแข่งขัน';
+          eventSportSelect.value = (o.sport && SPORTS.includes(o.sport)) ? o.sport : SPORTS[0];
+          eventLevelInput.value = o.level || '';
+          eventNameInput.value = o.name || '';
+          redScoreInput.value = 0;
+          greenScoreInput.value = 0;
+          medalsManuallyEdited = false;
+          syncMedalsFromScoresIfAuto();
+          eventNoteInput.value = '';
+        }
+        renderQuickLevelPresets(eventSportSelect.value);
+        eventModalBackdrop.classList.add('is-open');
+      }
+
+      function closeEventModal() {
+        eventModalBackdrop.classList.remove('is-open');
+        editingId = null;
+      }
+
+      function openDeleteModal(id) {
+        const ev = events.find(e => e.id === id);
+        if (!ev) return;
+        pendingDeleteId = id;
+        deleteEventLabelEl.textContent = ev.name + (ev.level ? ' (' + ev.level + ')' : '');
+        deleteModalBackdrop.classList.add('is-open');
+      }
+
+      function closeDeleteModal() {
+        deleteModalBackdrop.classList.remove('is-open');
+        pendingDeleteId = null;
+      }
+
+      // Backup / Import-Export
+      function showBackupStatus(msg, isError) {
+        backupStatusEl.textContent = msg;
+        backupStatusEl.className = 'backup-status is-visible ' + (isError ? 'backup-status--err' : 'backup-status--ok');
+      }
+
+      function updateBackupSummaryText() {
+        const customCount = SPORTS.filter(s => !DEFAULT_SPORTS.includes(s)).length;
+        backupSummaryDescEl.textContent =
+          'ข้อมูลปัจจุบัน: ' + numFmt.format(events.length) + ' รายการแข่งขัน และ ' +
+          numFmt.format(customCount) + ' ชนิดกีฬาที่เพิ่มเอง — ส่งออกเป็นไฟล์ JSON หรือคัดลอกข้อความเพื่อส่งต่อให้โต๊ะกลาง';
+      }
+
+      function buildBackupPayload() {
+        return {
+          version: 1,
+          school: 'โรงเรียนบ้านนาพิน สพป.อบ.2',
+          exportedAt: new Date().toISOString(),
+          customSports: SPORTS.filter(s => !DEFAULT_SPORTS.includes(s)),
+          events: events
+        };
+      }
+
+      function sanitizeImportedEvent(raw, idx) {
+        if (!raw || typeof raw !== 'object') return null;
+        const sport = typeof raw.sport === 'string' ? raw.sport.trim() : '';
+        const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+        const redScore = Number(raw.redScore);
+        const greenScore = Number(raw.greenScore);
+        if (!sport || !name || Number.isNaN(redScore) || Number.isNaN(greenScore) || redScore < 0 || greenScore < 0) return null;
+        const id = (typeof raw.id === 'string' && raw.id.trim())
+          ? raw.id.trim()
+          : ('ev_imp_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6));
+        const item = {
+          id, sport, name,
+          level: typeof raw.level === 'string' ? raw.level.trim() : '',
+          redScore, greenScore,
+          note: typeof raw.note === 'string' ? raw.note.trim() : '',
+          reporter: typeof raw.reporter === 'string' ? raw.reporter.trim() : '',
+          reporterStation: typeof raw.reporterStation === 'string' ? raw.reporterStation.trim() : '',
+          reportedAt: typeof raw.reportedAt === 'string' ? raw.reportedAt : ''
+        };
+        if (raw.medals && typeof raw.medals === 'object') {
+          item.medals = {
+            redGold: Math.max(0, Number(raw.medals.redGold) || 0),
+            redSilver: Math.max(0, Number(raw.medals.redSilver) || 0),
+            redBronze: Math.max(0, Number(raw.medals.redBronze) || 0),
+            greenGold: Math.max(0, Number(raw.medals.greenGold) || 0),
+            greenSilver: Math.max(0, Number(raw.medals.greenSilver) || 0),
+            greenBronze: Math.max(0, Number(raw.medals.greenBronze) || 0)
+          };
+        }
+        return item;
+      }
+
+      function applyImportedJson(rawText) {
+        const trimmed = (rawText || '').trim();
+        if (!trimmed) { showBackupStatus('กรุณาเลือกไฟล์สำรอง (.json) หรือวางข้อความ JSON ก่อนนำเข้า', true); return; }
+        let parsed;
+        try { parsed = JSON.parse(trimmed); } catch (e) { showBackupStatus('รูปแบบข้อมูล JSON ไม่ถูกต้อง', true); return; }
+        const rawEvents = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.events) ? parsed.events : null);
+        const rawCustomSports = (parsed && Array.isArray(parsed.customSports)) ? parsed.customSports : [];
+        if (!rawEvents) { showBackupStatus('ไม่พบรายการแข่งขัน (events) ในข้อมูล JSON', true); return; }
+
+        const validEvents = rawEvents.map(sanitizeImportedEvent).filter(Boolean);
+        const mode = importModeSelect.value;
+        let addedSports = 0;
+
+        if (mode === 'replace') {
+          SPORTS.length = 0;
+          DEFAULT_SPORTS.forEach(s => SPORTS.push(s));
+        }
+
+        const ensureSport = (s) => {
+          const clean = typeof s === 'string' ? s.trim() : '';
+          if (clean && !SPORTS.includes(clean)) { SPORTS.push(clean); addedSports++; }
+        };
+        rawCustomSports.forEach(ensureSport);
+        validEvents.forEach(ev => ensureSport(ev.sport));
+
+        if (mode === 'replace') {
+          events = validEvents;
+          saveCustomSports(); saveEvents(); renderAll(); updateBackupSummaryText();
+          importJsonTextarea.value = '';
+          showBackupStatus('แทนที่ข้อมูลสำเร็จ: นำเข้า ' + numFmt.format(validEvents.length) + ' รายการแข่งขัน', false);
+          return;
+        }
+
+        const existingIds = new Set(events.map(ev => ev.id));
+        let addedEvents = 0, skippedDuplicates = 0;
+        const toPrepend = [];
+        validEvents.forEach(ev => {
+          if (existingIds.has(ev.id)) skippedDuplicates++;
+          else { existingIds.add(ev.id); toPrepend.push(ev); addedEvents++; }
+        });
+        if (toPrepend.length > 0) events = [...toPrepend, ...events];
+        saveCustomSports(); saveEvents(); renderAll(); updateBackupSummaryText();
+        importJsonTextarea.value = '';
+        showBackupStatus(
+          'รวมข้อมูลสำเร็จ: เพิ่มใหม่ ' + numFmt.format(addedEvents) + ' รายการ' +
+          (skippedDuplicates > 0 ? ' (ข้ามรายการซ้ำ ' + numFmt.format(skippedDuplicates) + ' รายการ)' : '') +
+          (addedSports > 0 ? ' และเพิ่มชนิดกีฬาใหม่ ' + numFmt.format(addedSports) + ' ชนิด' : ''),
+          false
+        );
+      }
+
+      // Google Sheets Sync
+      const APPS_SCRIPT_TEMPLATE = [
+        'const RESULTS_SHEET = "Results";',
+        'const SPORTS_SHEET = "CustomSports";',
+        'const HEADERS = [',
+        '  "id", "sport", "name", "level", "redScore", "greenScore",',
+        '  "redGold", "redSilver", "redBronze", "greenGold", "greenSilver", "greenBronze",',
+        '  "reporter", "reporterStation", "reportedAt", "note"',
+        '];',
+        '',
+        'function getOrCreateSheet(name, headers) {',
+        '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  let sheet = ss.getSheetByName(name);',
+        '  if (!sheet) {',
+        '    sheet = ss.insertSheet(name);',
+        '    sheet.appendRow(headers);',
+        '  } else if (sheet.getLastRow() === 0) {',
+        '    sheet.appendRow(headers);',
+        '  }',
+        '  return sheet;',
+        '}',
+        '',
+        'function readAllData() {',
+        '  const rSheet = getOrCreateSheet(RESULTS_SHEET, HEADERS);',
+        '  const sSheet = getOrCreateSheet(SPORTS_SHEET, ["sport"]);',
+        '  const rValues = rSheet.getDataRange().getValues();',
+        '  const events = [];',
+        '  for (let i = 1; i < rValues.length; i++) {',
+        '    const row = rValues[i];',
+        '    if (!row[0]) continue;',
+        '    events.push({',
+        '      id: String(row[0]),',
+        '      sport: String(row[1] || ""),',
+        '      name: String(row[2] || ""),',
+        '      level: String(row[3] || ""),',
+        '      redScore: Number(row[4] || 0),',
+        '      greenScore: Number(row[5] || 0),',
+        '      medals: {',
+        '        redGold: Number(row[6] || 0), redSilver: Number(row[7] || 0), redBronze: Number(row[8] || 0),',
+        '        greenGold: Number(row[9] || 0), greenSilver: Number(row[10] || 0), greenBronze: Number(row[11] || 0)',
+        '      },',
+        '      reporter: String(row[12] || ""),',
+        '      reporterStation: String(row[13] || ""),',
+        '      reportedAt: String(row[14] || ""),',
+        '      note: String(row[15] || "")',
+        '    });',
+        '  }',
+        '  const sValues = sSheet.getDataRange().getValues();',
+        '  const customSports = [];',
+        '  for (let i = 1; i < sValues.length; i++) {',
+        '    const name = String(sValues[i][0] || "").trim();',
+        '    if (name && customSports.indexOf(name) === -1) customSports.push(name);',
+        '  }',
+        '  return { status: "ok", events: events.reverse(), customSports: customSports };',
+        '}',
+        '',
+        'function eventToRow(ev) {',
+        '  const m = ev.medals || {};',
+        '  return [',
+        '    ev.id, ev.sport || "", ev.name || "", ev.level || "",',
+        '    Number(ev.redScore || 0), Number(ev.greenScore || 0),',
+        '    Number(m.redGold || 0), Number(m.redSilver || 0), Number(m.redBronze || 0),',
+        '    Number(m.greenGold || 0), Number(m.greenSilver || 0), Number(m.greenBronze || 0),',
+        '    ev.reporter || "", ev.reporterStation || "", ev.reportedAt || "", ev.note || ""',
+        '  ];',
+        '}',
+        '',
+        'function upsertEvent(sheet, ev) {',
+        '  const values = sheet.getDataRange().getValues();',
+        '  const rowData = eventToRow(ev);',
+        '  for (let i = 1; i < values.length; i++) {',
+        '    if (String(values[i][0]) === String(ev.id)) {',
+        '      sheet.getRange(i + 1, 1, 1, rowData.length).setValues([rowData]);',
+        '      return;',
+        '    }',
+        '  }',
+        '  sheet.appendRow(rowData);',
+        '}',
+        '',
+        'function ensureCustomSport(sheet, sport) {',
+        '  const name = String(sport || "").trim();',
+        '  if (!name) return;',
+        '  const values = sheet.getDataRange().getValues();',
+        '  for (let i = 1; i < values.length; i++) {',
+        '    if (String(values[i][0]).trim() === name) return;',
+        '  }',
+        '  sheet.appendRow([name]);',
+        '}',
+        '',
+        'function jsonOut(obj) {',
+        '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
+        '}',
+        '',
+        'function doGet() { return jsonOut(readAllData()); }',
+        '',
+        'function doPost(e) {',
+        '  const lock = LockService.getScriptLock();',
+        '  lock.waitLock(15000);',
+        '  try {',
+        '    const body = JSON.parse(e.postData.contents || "{}");',
+        '    const rSheet = getOrCreateSheet(RESULTS_SHEET, HEADERS);',
+        '    const sSheet = getOrCreateSheet(SPORTS_SHEET, ["sport"]);',
+        '    if (body.action === "upsert" && body.event) {',
+        '      upsertEvent(rSheet, body.event);',
+        '    } else if (body.action === "delete" && body.id) {',
+        '      const values = rSheet.getDataRange().getValues();',
+        '      for (let i = values.length - 1; i >= 1; i--) {',
+        '        if (String(values[i][0]) === String(body.id)) rSheet.deleteRow(i + 1);',
+        '      }',
+        '    } else if (body.action === "add_sport" && body.sport) {',
+        '      ensureCustomSport(sSheet, body.sport);',
+        '    } else if (body.action === "sync_all") {',
+        '      (body.customSports || []).forEach(function (s) { ensureCustomSport(sSheet, s); });',
+        '      (body.events || []).slice().reverse().forEach(function (ev) { upsertEvent(rSheet, ev); });',
+        '    }',
+        '    return jsonOut(readAllData());',
+        '  } catch (err) {',
+        '    return jsonOut({ status: "error", message: String(err) });',
+        '  } finally {',
+        '    lock.releaseLock();',
+        '  }',
+        '}'
+      ].join('\n');
+
+      appsScriptCodeEl.value = APPS_SCRIPT_TEMPLATE;
+
+      function showSheetsStatus(msg, isError) {
+        sheetsStatusEl.textContent = msg;
+        sheetsStatusEl.className = 'backup-status is-visible ' + (isError ? 'backup-status--err' : 'backup-status--ok');
+      }
+
+      function updateSheetsIndicators() {
+        const connected = Boolean(sheetsWebAppUrl);
+        sheetsDotDesktopEl.classList.toggle('sheets-dot--on', connected);
+        sheetsDotMobileEl.classList.toggle('sheets-dot--on', connected);
+        sheetsConnBadgeEl.className = connected ? 'badge badge-green' : 'badge badge-draw';
+        sheetsConnBadgeEl.textContent = connected ? 'เชื่อมต่อ Google Sheets แล้ว' : 'ยังไม่เชื่อมต่อ (บันทึกในเครื่อง)';
+        sheetsLastSyncTextEl.textContent = lastSheetsSyncAt
+          ? ('ซิงก์ล่าสุดเมื่อ ' + lastSheetsSyncAt)
+          : (connected ? 'พร้อมซิงก์ข้อมูล' : 'ยังไม่เคยซิงก์ข้อมูล');
+      }
+
+      function formatNowThaiTime() {
+        try { return new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' น.'; }
+        catch (e) { return ''; }
+      }
+
+      function applyRemoteSheetsData(data) {
+        if (!data || data.status !== 'ok' || !Array.isArray(data.events)) return false;
+        (Array.isArray(data.customSports) ? data.customSports : []).forEach(s => {
+          const clean = typeof s === 'string' ? s.trim() : '';
+          if (clean && !SPORTS.includes(clean)) SPORTS.push(clean);
+        });
+        const sanitized = data.events.map(sanitizeImportedEvent).filter(Boolean);
+        sanitized.forEach(ev => { if (ev.sport && !SPORTS.includes(ev.sport)) SPORTS.push(ev.sport); });
+        events = sanitized;
+        saveCustomSports(); saveEvents();
+        lastSheetsSyncAt = formatNowThaiTime();
+        updateSheetsIndicators();
+        renderAll();
+        return true;
+      }
+
+      async function pullFromSheets(silent) {
+        if (!sheetsWebAppUrl) {
+          if (!silent) showSheetsStatus('กรุณาวางลิงก์ Google Apps Script Web App URL ก่อน', true);
+          return false;
+        }
+        if (!silent) showSheetsStatus('กำลังดึงข้อมูลล่าสุดจาก Google Sheets...', false);
+        try {
+          const sep = sheetsWebAppUrl.includes('?') ? '&' : '?';
+          const res = await fetch(sheetsWebAppUrl + sep + 't=' + Date.now(), { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!applyRemoteSheetsData(data)) throw new Error('Invalid response');
+          if (!silent) showSheetsStatus('เชื่อมต่อและดึงข้อมูลจาก Google Sheets สำเร็จ (' + numFmt.format(events.length) + ' รายการ)', false);
+          return true;
+        } catch (err) {
+          if (!silent) showSheetsStatus('ไม่สามารถเชื่อมต่อ Google Sheets ได้ กรุณาตรวจสอบ Web App URL และสิทธิ์การเข้าถึง (Anyone) หรือดาวน์โหลดไฟล์ index.html ไปเปิดบนเบราว์เซอร์จริง', true);
+          return false;
+        }
+      }
+
+      async function postToSheets(payload, silent) {
+        if (!sheetsWebAppUrl) return false;
+        if (!silent) showSheetsStatus('กำลังส่งข้อมูลขึ้น Google Sheets...', false);
+        try {
+          const res = await fetch(sheetsWebAppUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && data.status === 'ok') {
+            if (Array.isArray(data.events)) applyRemoteSheetsData(data);
+            else { lastSheetsSyncAt = formatNowThaiTime(); updateSheetsIndicators(); }
+            if (!silent) showSheetsStatus('ส่งข้อมูลขึ้น Google Sheets สำเร็จแล้ว (' + numFmt.format(events.length) + ' รายการ)', false);
+            return true;
+          }
+          throw new Error('Failed');
+        } catch (err) {
+          if (!silent) showSheetsStatus('ส่งข้อมูลขึ้น Google Sheets ไม่สำเร็จ ข้อมูลยังคงถูกบันทึกไว้ในเครื่องนี้แล้ว', true);
+          return false;
+        }
+      }
+
+      // Listeners
+      document.getElementById('openAddEventBtn').addEventListener('click', () => openEventModal({ refereeMode: false }));
+      document.getElementById('openRefereeReportBtn').addEventListener('click', () => openEventModal({ refereeMode: true }));
+      document.getElementById('mobileAddEventBtn').addEventListener('click', () => openEventModal({ refereeMode: false }));
+      document.getElementById('mobileRefereeBtn').addEventListener('click', () => openEventModal({ refereeMode: true }));
+      document.getElementById('closeEventModalBtn').addEventListener('click', closeEventModal);
+      document.getElementById('cancelEventBtn').addEventListener('click', closeEventModal);
+      eventModalBackdrop.addEventListener('click', e => { if (e.target === eventModalBackdrop) closeEventModal(); });
+
+      eventSportSelect.addEventListener('change', () => renderQuickLevelPresets(eventSportSelect.value));
+      levelQuickPresets.addEventListener('click', e => {
+        const btn = e.target.closest('[data-preset-level]');
+        if (btn) eventLevelInput.value = btn.getAttribute('data-preset-level');
+      });
+
+      document.querySelectorAll('.stepper-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-step-target'));
+          const delta = Number(btn.getAttribute('data-step'));
+          target.value = Math.max(0, (Number(target.value) || 0) + delta);
+          syncMedalsFromScoresIfAuto();
+        });
+      });
+
+      redScoreInput.addEventListener('input', syncMedalsFromScoresIfAuto);
+      greenScoreInput.addEventListener('input', syncMedalsFromScoresIfAuto);
+      [redGoldInput, redSilverInput, redBronzeInput, greenGoldInput, greenSilverInput, greenBronzeInput].forEach(inp => {
+        inp.addEventListener('input', () => { medalsManuallyEdited = true; });
+      });
+      document.getElementById('autoCalcMedalsBtn').addEventListener('click', () => {
+        medalsManuallyEdited = false;
+        syncMedalsFromScoresIfAuto();
+      });
+
+      eventForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const sport = eventSportSelect.value;
+        const name = eventNameInput.value.trim();
+        const level = eventLevelInput.value.trim();
+        const redScore = Number(redScoreInput.value);
+        const greenScore = Number(greenScoreInput.value);
+
+        if (!name) {
+          eventFormError.textContent = 'กรุณากรอกชื่อรายการแข่งขัน';
+          eventFormError.classList.add('is-visible');
+          eventNameInput.focus();
+          return;
+        }
+        if (Number.isNaN(redScore) || redScore < 0 || Number.isNaN(greenScore) || greenScore < 0) {
+          eventFormError.textContent = 'คะแนนต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป';
+          eventFormError.classList.add('is-visible');
+          return;
+        }
+
+        const medals = {
+          redGold: Math.max(0, Number(redGoldInput.value) || 0),
+          redSilver: Math.max(0, Number(redSilverInput.value) || 0),
+          redBronze: Math.max(0, Number(redBronzeInput.value) || 0),
+          greenGold: Math.max(0, Number(greenGoldInput.value) || 0),
+          greenSilver: Math.max(0, Number(greenSilverInput.value) || 0),
+          greenBronze: Math.max(0, Number(greenBronzeInput.value) || 0)
+        };
+        const reporter = reporterNameInput.value.trim();
+        const reporterStation = reporterStationInput.value.trim();
+        const note = eventNoteInput.value.trim();
+
+        let savedEvent = null;
+        if (editingId) {
+          events = events.map(item => {
+            if (item.id === editingId) {
+              savedEvent = { ...item, sport, name, level, redScore, greenScore, medals, reporter, reporterStation, note, reportedAt: item.reportedAt || new Date().toISOString() };
+              return savedEvent;
+            }
+            return item;
+          });
+        } else {
+          savedEvent = {
+            id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            sport, name, level, redScore, greenScore, medals, reporter, reporterStation, note,
+            reportedAt: new Date().toISOString()
+          };
+          events.unshift(savedEvent);
+        }
+
+        saveEvents();
+        closeEventModal();
+        renderAll();
+        if (sheetsWebAppUrl && savedEvent) postToSheets({ action: 'upsert', event: savedEvent }, true);
+      });
+
+      // Add Custom Sport
+      document.getElementById('addSportForm').addEventListener('submit', e => {
+        e.preventDefault();
+        addSportError.classList.remove('is-visible');
+        const name = newSportInput.value.trim();
+        if (!name) {
+          addSportError.textContent = 'กรุณากรอกชื่อชนิดกีฬาที่ต้องการเพิ่ม';
+          addSportError.classList.add('is-visible');
+          return;
+        }
+        if (SPORTS.includes(name)) {
+          addSportError.textContent = 'มีชนิดกีฬา "' + name + '" อยู่ในระบบแล้ว';
+          addSportError.classList.add('is-visible');
+          return;
+        }
+        SPORTS.push(name);
+        saveCustomSports();
+        newSportInput.value = '';
+        renderAll();
+        if (sheetsWebAppUrl) postToSheets({ action: 'add_sport', sport: name }, true);
+      });
+
+      // Delegated clicks
+      document.getElementById('categorySummaryBody').addEventListener('click', e => {
+        const tr = e.target.closest('tr[data-filter-sport]');
+        if (tr) {
+          activeSportFilter = tr.getAttribute('data-filter-sport');
+          renderFilterChipsAndTable();
+          document.getElementById('resultsHeading').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      document.getElementById('sportFilterChips').addEventListener('click', e => {
+        const btn = e.target.closest('[data-chip-sport]');
+        if (btn) { activeSportFilter = btn.getAttribute('data-chip-sport'); renderFilterChipsAndTable(); }
+      });
+
+      document.getElementById('athleticsFilterTabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-ath-group]');
+        if (!btn) return;
+        activeAthleticsGroup = btn.getAttribute('data-ath-group');
+        document.querySelectorAll('#athleticsFilterTabs .chip').forEach(c => c.classList.toggle('is-active', c === btn));
+        renderAthleticsTable();
+      });
+
+      document.addEventListener('click', e => {
+        const quickBtn = e.target.closest('[data-quick-sport]');
+        if (quickBtn) {
+          openEventModal({
+            refereeMode: true,
+            sport: quickBtn.getAttribute('data-quick-sport'),
+            name: quickBtn.getAttribute('data-quick-name'),
+            level: quickBtn.getAttribute('data-quick-level')
+          });
+          return;
+        }
+        const editBtn = e.target.closest('[data-edit-id]');
+        if (editBtn) { openEventModal({ editId: editBtn.getAttribute('data-edit-id') }); return; }
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (delBtn) { openDeleteModal(delBtn.getAttribute('data-delete-id')); }
+      });
+
+      searchInput.addEventListener('input', renderFilterChipsAndTable);
+      winnerFilterSelect.addEventListener('change', renderFilterChipsAndTable);
+
+      // Delete modal
+      document.getElementById('closeDeleteModalBtn').addEventListener('click', closeDeleteModal);
+      document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+      deleteModalBackdrop.addEventListener('click', e => { if (e.target === deleteModalBackdrop) closeDeleteModal(); });
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        if (pendingDeleteId) {
+          const deletedId = pendingDeleteId;
+          events = events.filter(ev => ev.id !== deletedId);
+          saveEvents();
+          renderAll();
+          if (sheetsWebAppUrl) postToSheets({ action: 'delete', id: deletedId }, true);
+        }
+        closeDeleteModal();
+      });
+
+      // Backup modal
+      function openBackupModal() {
+        backupStatusEl.className = 'backup-status';
+        updateBackupSummaryText();
+        importFileInput.value = '';
+        backupModalBackdrop.classList.add('is-open');
+      }
+      function closeBackupModal() { backupModalBackdrop.classList.remove('is-open'); }
+      document.getElementById('openBackupBtn').addEventListener('click', openBackupModal);
+      document.getElementById('mobileBackupBtn').addEventListener('click', openBackupModal);
+      document.getElementById('closeBackupBtn').addEventListener('click', closeBackupModal);
+      document.getElementById('closeBackupFooterBtn').addEventListener('click', closeBackupModal);
+      backupModalBackdrop.addEventListener('click', e => { if (e.target === backupModalBackdrop) closeBackupModal(); });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        try {
+          const payload = JSON.stringify(buildBackupPayload(), null, 2);
+          const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const now = new Date();
+          const pad = n => String(n).padStart(2, '0');
+          const stamp = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + pad(now.getHours()) + pad(now.getMinutes());
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'bannaphin-sportsday-backup-' + stamp + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showBackupStatus('สร้างไฟล์สำรองข้อมูลเรียบร้อยแล้ว (' + numFmt.format(events.length) + ' รายการ)', false);
+        } catch (e) {
+          showBackupStatus('ไม่สามารถดาวน์โหลดไฟล์ได้ในโหมดนี้ กรุณากด "คัดลอกข้อมูล JSON" แทน', true);
+        }
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', async () => {
+        const payload = JSON.stringify(buildBackupPayload(), null, 2);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payload);
+            showBackupStatus('คัดลอกข้อมูล JSON แล้ว (' + numFmt.format(events.length) + ' รายการ)', false);
+            return;
+          }
+        } catch (e) {}
+        importJsonTextarea.value = payload;
+        importJsonTextarea.focus();
+        importJsonTextarea.select();
+        showBackupStatus('วางข้อมูล JSON ในช่องด้านล่างแล้ว สามารถกดคัดลอกเพื่อส่งต่อได้', false);
+      });
+
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { applyImportedJson(String(reader.result || '')); importFileInput.value = ''; };
+        reader.onerror = () => { showBackupStatus('ไม่สามารถอ่านไฟล์ที่เลือกได้', true); importFileInput.value = ''; };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      document.getElementById('importJsonTextBtn').addEventListener('click', () => applyImportedJson(importJsonTextarea.value));
+
+      // Sheets modal
+      function openSheetsModal() {
+        sheetsStatusEl.className = 'backup-status';
+        sheetsUrlInput.value = sheetsWebAppUrl;
+        updateSheetsIndicators();
+        sheetsModalBackdrop.classList.add('is-open');
+      }
+      function closeSheetsModal() { sheetsModalBackdrop.classList.remove('is-open'); }
+      document.getElementById('openSheetsBtn').addEventListener('click', openSheetsModal);
+      document.getElementById('mobileSheetsBtn').addEventListener('click', openSheetsModal);
+      document.getElementById('closeSheetsBtn').addEventListener('click', closeSheetsModal);
+      document.getElementById('closeSheetsFooterBtn').addEventListener('click', closeSheetsModal);
+      sheetsModalBackdrop.addEventListener('click', e => { if (e.target === sheetsModalBackdrop) closeSheetsModal(); });
+
+      document.getElementById('saveSheetsUrlBtn').addEventListener('click', async () => {
+        const url = sheetsUrlInput.value.trim();
+        if (!url || !/^https:\/\/.+/i.test(url)) {
+          showSheetsStatus('กรุณาระบุลิงก์ Google Apps Script Web App URL ที่ขึ้นต้นด้วย https://', true);
+          sheetsUrlInput.focus();
+          return;
+        }
+        saveSheetsUrl(url);
+        updateSheetsIndicators();
+        await pullFromSheets(false);
+      });
+
+      document.getElementById('pullSheetsBtn').addEventListener('click', () => pullFromSheets(false));
+      document.getElementById('pushSheetsBtn').addEventListener('click', () => {
+        if (!sheetsWebAppUrl) { showSheetsStatus('กรุณาบันทึก Web App URL ก่อนส่งข้อมูลขึ้น Google Sheets', true); return; }
+        postToSheets({ action: 'sync_all', customSports: SPORTS.filter(s => !DEFAULT_SPORTS.includes(s)), events }, false);
+      });
+      document.getElementById('disconnectSheetsBtn').addEventListener('click', () => {
+        saveSheetsUrl(''); lastSheetsSyncAt = ''; sheetsUrlInput.value = ''; updateSheetsIndicators();
+        showSheetsStatus('ยกเลิกการเชื่อมต่อ Google Sheets แล้ว ระบบจะบันทึกข้อมูลไว้ในเครื่องนี้แทน', false);
+      });
+      document.getElementById('copyAppsScriptBtn').addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(APPS_SCRIPT_TEMPLATE);
+            showSheetsStatus('คัดลอกโค้ด Google Apps Script แล้ว สามารถนำไปวางใน Extensions > Apps Script ได้ทันที', false);
+            return;
+          }
+        } catch (e) {}
+        appsScriptCodeEl.focus(); appsScriptCodeEl.select();
+        showSheetsStatus('เลือกโค้ดทั้งหมดในกล่องแล้ว กดคัดลอกเพื่อนำไปวางใน Apps Script ได้เลย', false);
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (eventModalBackdrop.classList.contains('is-open')) closeEventModal();
+          if (deleteModalBackdrop.classList.contains('is-open')) closeDeleteModal();
+          if (backupModalBackdrop.classList.contains('is-open')) closeBackupModal();
+          if (sheetsModalBackdrop.classList.contains('is-open')) closeSheetsModal();
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', () => {
+        updateSheetsIndicators();
+        renderAll();
+        if (sheetsWebAppUrl) pullFromSheets(true);
+      });
+    })();
+  </script>
+</body>
+</html>
